@@ -18,5 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+
       - name: Build Docker image
         run: docker build -t flask-login-demo .
+
+      - name: Start container and verify login page loads
+        run: |
+          docker run -d -p 5000:5000 --name test-site flask-login-demo
+          sleep 3
+          curl -f http://localhost:5000 | grep "Login Demo"
