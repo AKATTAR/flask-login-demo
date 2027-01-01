@@ -1,4 +1,3 @@
-cat << 'EOF' > test_app.py
 from app import app
 
 def test_login_page_loads():
@@ -18,4 +17,3 @@ def test_invalid_login():
     response = client.post("/", data={"username": "admin", "password": "wrong"})
     assert response.status_code == 401
     assert b"Invalid credentials" in response.data
-EOF
